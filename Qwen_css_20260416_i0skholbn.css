@@ -1,0 +1,133 @@
+:root {
+  --cor-primaria: #0f4c75;
+  --cor-secundaria: #3282b8;
+  --cor-accent: #1b998b; /* Verde financeiro */
+  --cor-texto: #2d3748;
+  --cor-fundo: #f7fafc;
+  --cor-card: #ffffff;
+  --sombra: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+}
+
+/* Header */
+header {
+  background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
+  color: white;
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.menu ul { list-style: none; display: flex; gap: 2rem; }
+.menu a { color: white; text-decoration: none; font-weight: 500; transition: opacity 0.2s; }
+.menu a:hover { opacity: 0.8; text-decoration: underline; }
+
+/* Main */
+main {
+  max-width: 1100px;
+  margin: 2.5rem auto;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.card {
+  background: var(--cor-card);
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: var(--sombra);
+  border-top: 4px solid var(--cor-accent);
+}
+
+.card h2 {
+  color: var(--cor-primaria);
+  margin-bottom: 1rem;
+  font-size: 1.8rem;
+}
+
+/* Grid de Projetos */
+.grid-projetos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.projeto-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 1.5rem;
+  border-radius: 8px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.projeto-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+
+.projeto-card h3 {
+  color: var(--cor-secundaria);
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+}
+
+.projeto-card p { font-size: 0.95rem; color: #4a5568; margin-bottom: 1rem; }
+
+.tag {
+  display: inline-block;
+  background: var(--cor-accent);
+  color: white;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  margin-bottom: 0.8rem;
+}
+
+.projeto-card a {
+  display: inline-block;
+  color: var(--cor-primaria);
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.projeto-card a:hover { border-bottom-color: var(--cor-primaria); }
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 2rem;
+  margin-top: 3rem;
+  background: #edf2f7;
+  color: #4a5568;
+  font-size: 0.9rem;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .menu { flex-direction: column; gap: 1rem; text-align: center; }
+  .menu ul { flex-direction: column; gap: 0.8rem; }
+  .card { padding: 1.5rem; }
+}

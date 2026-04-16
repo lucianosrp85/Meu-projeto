@@ -1,0 +1,52 @@
+// Array de objetos com projetos/tarefas de educação financeira
+const projetosFinanceiros = [
+  {
+    nome: "Planilha de Orçamento Familiar",
+    descricao: "Template interativo para controle de receitas, despesas fixas e variáveis, com metas de economia mensal.",
+    categoria: "Gestão Financeira",
+    link: "https://exemplo.com/planilha-orcamento"
+  },
+  {
+    nome: "Guia: Reserva de Emergência",
+    descricao: "Material didático explicando como calcular, onde aplicar e como manter sua reserva de segurança financeira.",
+    categoria: "Educação Básica",
+    link: "https://exemplo.com/reserva-emergencia"
+  },
+  {
+    nome: "Calculadora de Juros Compostos",
+    descricao: "Ferramenta web para simular o crescimento de investimentos ao longo do tempo com diferentes taxas e aportes.",
+    categoria: "Simulação",
+    link: "https://exemplo.com/juros-compostos"
+  },
+  {
+    nome: "Workshop: Investindo do Zero",
+    descricao: "Gravação e apostila do treinamento sobre renda fixa, Tesouro Direto e princípios de diversificação de carteira.",
+    categoria: "Capacitação",
+    link: "https://exemplo.com/workshop-investimentos"
+  }
+];
+
+// Seleciona o container onde os projetos serão inseridos
+const containerProjetos = document.getElementById("lista-projetos");
+
+// Função para renderizar os projetos dinamicamente
+function renderizarProjetos() {
+  containerProjetos.innerHTML = ""; // Garante renderização limpa
+  
+  projetosFinanceiros.forEach(projeto => {
+    const card = document.createElement("div");
+    card.classList.add("projeto-card");
+
+    card.innerHTML = `
+      <span class="tag">${projeto.categoria}</span>
+      <h3>${projeto.nome}</h3>
+      <p>${projeto.descricao}</p>
+      <a href="${projeto.link}" target="_blank">Acessar conteúdo →</a>
+    `;
+
+    containerProjetos.appendChild(card);
+  });
+}
+
+// Executa ao carregar a página
+document.addEventListener("DOMContentLoaded", renderizarProjetos);
